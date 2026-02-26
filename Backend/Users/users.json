@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "Rupali Singh",
+    "email": "rupali@example.com",
+    "password": "password123",
+    "phone": "+91 98765 43210"
+  },
+  {
+    "id": 2,
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "john123",
+    "phone": "+1 234 567 8900"
+  },
+  {
+    "id": 3,
+    "name": "Jane Smith",
+    "email": "jane@example.com",
+    "password": "jane456",
+    "phone": "+44 7700 900123"
+  },
+  {
+    "id": 4,
+    "name": "Mike Johnson",
+    "email": "mike@example.com",
+    "password": "mike789",
+    "phone": "+61 412 345 678"
+  },
+  {
+    "id": 5,
+    "name": "Sarah Williams",
+    "email": "sarah@example.com",
+    "password": "sarah123",
+    "phone": "+1 555 123 4567"
+  },
+  {
+    "id": 6,
+    "name": "Alex Brown",
+    "email": "alex@example.com",
+    "password": "alex456",
+    "phone": "+49 170 1234567"
+  },
+  {
+    "id": 7,
+    "name": "Emily Davis",
+    "email": "emily@example.com",
+    "password": "emily789",
+    "phone": "+33 6 12 34 56 78"
+  },
+  {
+    "id": 8,
+    "name": "David Miller",
+    "email": "david@example.com",
+    "password": "david123",
+    "phone": "+91 99887 66554"
+  },
+  {
+    "id": 9,
+    "name": "Lisa Wilson",
+    "email": "lisa@example.com",
+    "password": "lisa456",
+    "phone": "+81 90 1234 5678"
+  },
+  {
+    "id": 10,
+    "name": "Tom Anderson",
+    "email": "tom@example.com",
+    "password": "tom789",
+    "phone": "+7 912 345-67-89"
+  }
+]

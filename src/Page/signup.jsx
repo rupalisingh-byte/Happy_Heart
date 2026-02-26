@@ -6,43 +6,88 @@ const Signup = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [phone, setPhone] = useState("");
+  const [loading, setLoading] = useState(false); // Loading state for button
 
   const navigate = useNavigate();
 
-  const handleSignup = () => {
+  const handleSignup = async () => {  // 👈 'async' add kiya
+    // Validation - same rakha
     if (!name || !email || !password || !phone) {
       alert("All fields are required");
       return;
     }
 
-    const users = JSON.parse(localStorage.getItem("users")) || [];
+    setLoading(true); // Button disable karne ke liye
 
-    const alreadyExists = users.find(u => u.email === email);
+    try {
+      // 🔥 API CALL TO BACKEND
+      const response = await fetch('http://localhost:8000/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ name, email, password, phone }) // Data bhejo
+      });
 
-    if (alreadyExists) {
-      alert("User already exists");
-      return;
+      const data = await response.json();
+
+      if (response.ok) {
+        // Success - 200 status code
+        alert("✅ Signup successful!");
+        navigate("/login"); // Redirect to login
+      } else {
+        // Error - 400, 401, etc.
+        alert("❌ " + (data.detail || "Signup failed"));
+      }
+    } catch (error) {
+      // Network error - server down
+      alert("❌ Cannot connect to server. Make sure backend is running.");
+      console.error("Error:", error);
+    } finally {
+      setLoading(false); // Button wapas enable karo
     }
-
-    const newUser = { name, email, password, phone };
-
-    users.push(newUser);
-    localStorage.setItem("users", JSON.stringify(users));
-
-    alert("Signup successful");
-    navigate("/login");
   };
 
   return (
     <div className="auth-box">
       <h2>Signup</h2>
 
-      <input placeholder="Name" onChange={e => setName(e.target.value)} />
-      <input placeholder="Email" onChange={e => setEmail(e.target.value)} />
-      <input placeholder="Password" type="password" onChange={e => setPassword(e.target.value)} />
-      <input placeholder="Phone" onChange={e => setPhone(e.target.value)} />
+      <input 
+        placeholder="Name" 
+        value={name}
+        onChange={e => setName(e.target.value)} 
+        disabled={loading} // Loading mein disable
+      />
+      
+      <input 
+        placeholder="Email" 
+        type="email"
+        value={email}
+        onChange={e => setEmail(e.target.value)} 
+        disabled={loading}
+      />
+      
+      <input 
+        placeholder="Password" 
+        type="password"
+        value={password}
+        onChange={e => setPassword(e.target.value)} 
+        disabled={loading}
+      />
+      
+      <input 
+        placeholder="Phone" 
+        value={phone}
+        onChange={e => setPhone(e.target.value)} 
+        disabled={loading}
+      />
 
-      <button onClick={handleSignup}>Signup</button>
+      <button 
+        onClick={handleSignup}
+        disabled={loading} // Loading mein button disable
+      >
+        {loading ? "Signing up..." : "Signup"}
+      </button>
     </div>
   );
 };

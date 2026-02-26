@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "name": "riya",
+        "email": "riya@gmail.com",
+        "password": "riya@26",
+        "phone": "0987654321"
+    },
+    {
+        "id": 2,
+        "name": "sizuka",
+        "email": "sizuka@gmail.com",
+        "password": "12345678",
+        "phone": "0987654321"
+    }
+]
